@@ -3,6 +3,7 @@
     <fullName>Follow_Up_Date__c</fullName>
     <label>Follow-Up Date</label>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Date</type>
 </CustomField>
