@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Lead Management">
+        <div class="slds-p-around_medium">
+
+            <lightning-button
+                label="Refresh Leads"
+                onclick={handleRefresh}>
+            </lightning-button>
+
+            <lightning-datatable
+                key-field="Id"
+                data={leads}
+                columns={columns}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+
+        </div>
+    </lightning-card>
+
+    <template if:true={selectedLead}>
+        <lightning-card title="Selected Lead Details">
+            <div class="slds-p-around_medium">
+
+                <p><b>Name:</b> {selectedLead.Name}</p>
+                <p><b>Company:</b> {selectedLead.Company}</p>
+                <p><b>Email:</b> {selectedLead.Email}</p>
+                <p><b>Status:</b> {selectedLead.Status}</p>
+
+                <lightning-combobox
+                    label="Update Status"
+                    value={selectedStatus}
+                    options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+
+                <lightning-button
+                    label="Update Status"
+                    onclick={updateStatus}>
+                </lightning-button>
+
+            </div>
+        </lightning-card>
+    </template>
+
+    <lightning-card title="Create Follow-Up">
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                type="date"
+                label="Follow-Up Date"
+                value={followUpDate}
+                onchange={handleFollowUpDateChange}>
+            </lightning-input>
+
+            <lightning-textarea
+                label="Notes"
+                value={followUpNotes}
+                onchange={handleNotesChange}>
+            </lightning-textarea>
+
+            <lightning-button
+                label="Create Follow-Up"
+                onclick={createFollowUpRecord}>
+            </lightning-button>
+
+        </div>
+    </lightning-card>
+</template>
